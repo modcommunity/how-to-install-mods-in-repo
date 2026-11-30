@@ -14,7 +14,7 @@ The example we install is [SharedHostUpgrades](https://thunderstore.io/c/repo/p/
 * [Method 2 - Gale](#method-2---gale)
 * [Method 3 - Vortex](#method-3---vortex)
 * [Method 4 - Manual](#method-4---manual)
-* [Method 5 - The TMC App](#method-5---the-tmc-app)
+* [Method 5 - The GameSpice App (Experimental)](#method-5---the-gamespice-app-experimental)
 * [Host And Client Mods](#host-and-client-mods)
 * [Verifying The Install](#verifying-the-install)
 * [Keeping Mods Updated](#keeping-mods-updated)
@@ -106,24 +106,39 @@ The `manifest.json`, `icon.png` and `README.md` in the zip are Thunderstore pack
 
 If you install manually, dependency handling is on you. Check the **Dependencies** section of the mod's Thunderstore page and install each entry at the version listed.
 
-## Method 5 - The TMC App
-Worth knowing about, with an honest caveat attached. [The TMC App](https://moddingcommunity.com/tmc-app) is our own mod manager and server browser. It does one-click installs, **sandboxes** (named mod profiles per game, each with its own load order and deployment method, switchable without re-downloading anything), a server browser with live latency graphs, and RCON.
+## Method 5 - The GameSpice App (Experimental)
+[**GameSpice**](https://gamespice.net) is our **open source** gaming platform: games, mods, servers and addons. The [GameSpice App](https://gamespice.net/app) is its desktop home, and it manages mods with sandboxes (named mod sets per game, each with its own load order and deploy method). It is open source (GPL-3.0) at [github.com/gamespice-platform/app](https://github.com/gamespice-platform/app).
 
-**R.E.P.O. is not in its supported games list yet.** Adding a game is four JSON files and no code, so it is a small job rather than a rewrite, and it is on our list.
+**It is experimental and only partly tested.** R.E.P.O. has a rules folder in the app, so it counts as supported, but none of the per-game mod deployments have been verified yet. Use it alongside methods 1 to 4, not instead of it, and [report anything that breaks](https://github.com/gamespice-platform/app/issues).
 
-The caveat is that **the app is in very early development.** Its own README calls it partially tested and we are not going to oversell it here. For now it belongs alongside methods 1 to 4 rather than replacing any of them. If you are willing to try it anyway, that helps us a lot, and a report of what broke helps even more.
+The app does not download from Thunderstore itself. Download the archive in your browser, then import it.
 
-It is **open source** under GPL-3.0 at [github.com/modcommunity/tmc-app](https://github.com/modcommunity/tmc-app). Bugs and feature requests go in [the issue tracker](https://github.com/modcommunity/tmc-app/issues), pull requests are welcome, and the repository documents the per-game format if you want to add R.E.P.O. support yourself.
+| Step | What to do |
+| --- | --- |
+| 1. Download | On the mod's Thunderstore page choose **Manual Download** (SharedHostUpgrades in our example). BepInEx itself still has to be installed first, and an imported archive does not pull in its dependencies, so check the mod's Dependencies list and import each one. Host and client mod rules above still apply. |
+| 2. Import | Drag the archive onto the app window, or use its import dialog. It becomes a "local mod" in your library and is laid out where the game's rules say. |
+| 3. Sandbox | Pick or create a sandbox for the game. Enable, disable and reorder the imported mods there. |
+| 4. Launch | Start R.E.P.O. from the app, or from Steam as usual. |
 
-Installing it:
+![GameSpice App importing a mod archive](https://raw.githubusercontent.com/modcommunity/how-to-install-mods-in-repo/main/images/gamespice-import-mod.webp)
 
-* **Linux**: one line, no root and no package manager.
+![GameSpice App imported mods list](https://raw.githubusercontent.com/modcommunity/how-to-install-mods-in-repo/main/images/gamespice-local-mods.webp)
+
+![GameSpice App sandboxes](https://raw.githubusercontent.com/modcommunity/how-to-install-mods-in-repo/main/images/gamespice-sandboxes.webp)
+
+**Mods you already have.** The app can adopt mods already in the game folder and read r2modman and Thunderstore Mod Manager profiles. The app copies them, so the originals stay where they are and the game keeps working either way.
+
+![GameSpice App adopting existing mods](https://raw.githubusercontent.com/modcommunity/how-to-install-mods-in-repo/main/images/gamespice-adopt.webp)
+
+Install it:
+
+* **Linux**: one line, no root.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/modcommunity/tmc-app/main/scripts/install.sh | sh
+curl -fsSL https://gamespice.net/install.sh | sh
 ```
 
-* **Windows**: the `setup.exe` or `setup.msi` from the [releases page](https://github.com/modcommunity/tmc-app/releases). There is a portable build too, though it does not register the launcher entry or the `tmc://` link handler.
+* **Windows**: `setup.exe` or `setup.msi` from the [releases page](https://github.com/gamespice-platform/app/releases). The portable build does not register the launcher or the `gs://` link handler.
 * **macOS**: the `.dmg` from the same releases page.
 
 ## Host And Client Mods
@@ -178,14 +193,14 @@ For almost everyone, the answer is a Thunderstore manager: install it, pick R.E.
 
 The co-op side is where a bit of care pays off. Work out whether a mod is host-only, client-side or needs to be everywhere, and share a profile with your group rather than comparing lists.
 
-If you fancy helping with something, the [TMC App](https://github.com/modcommunity/tmc-app) is open source and early in development, and feedback on it is worth a lot to us.
+If you fancy helping with something, the [GameSpice App](https://github.com/gamespice-platform/app) is open source and early in development, and feedback on it is worth a lot to us.
 
 ## See Also
 * [R.E.P.O. on Thunderstore](https://thunderstore.io/c/repo/)
 * [R.E.P.O. on Nexus Mods](https://www.nexusmods.com/repo)
 * [REPO Modding Discord](https://discord.gg/vPJtKhYAFe)
 * [REPO Mods](https://repomods.com/)
-* [TMC App](https://github.com/modcommunity/tmc-app)
+* [GameSpice App](https://github.com/gamespice-platform/app)
 
 We keep this guide as current as we can, but the game, BepInEx and the mod managers all update on their own schedules. If something here no longer matches what you see, please tell us or open a [pull request](https://github.com/modcommunity/how-to-install-mods-in-repo/pulls) on this guide's GitHub repository.
 
